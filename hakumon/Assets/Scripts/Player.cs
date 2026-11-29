@@ -7,79 +7,59 @@ using UnityEngine.SceneManagement;
 public class Player : MonoBehaviour
 
 {
-
     private Rigidbody2D playerRb;
-
     private SpriteRenderer sr;
 
     [Header("移動")]
-
     public float moveSpeed = 4f;
-
     public float groundAcceleration = 20f;
-
     public float airAcceleration = 10f;
-
     private float move;
 
     [Header("ジャンプ")]
-
     public float jumpPower = 9.3f;
-
     public float jumpCutMultiplier = 0.4f;
-
     public float smallJumpTime = 0.3f;
-
     public float mediumJumpTime = 0.45f;
-
     private float jumpHoldTime = 0f;
-
     private float jumpCutTime = 100f;
-
     private float jumpCountUp = 0f;
-
     public bool jumpPressed;
-
     private bool CanJump = true;
-
     private bool canCutJump;
-
     private float bufferTime = 0.08f;
-
     private float jumpBufferCounter;
     private float gChangeBufferCounter;
 
     [Header("接地判定")]
-
     public bool isGrounded;
-
     public Transform groundCheck;
-
-
     public LayerMask groundLayer;
 
     [Header("重力")]
-
     public float gravityPower = 9.8f;
-
     public Vector2 gravityDirection = Vector2.down;
 
     [Header("空中重力変換アイテム")]
-
     public bool AirGravityChange = false;
 
     [Header("滑る床")]
-
     public float slipperyAcceleration = 3f;
-
     public float slipperyDeceleration = 0.5f;
-
     private bool onSlipperyFloor;
 
+    [Header("カメラ関連")]
+    [SerializeField] private Transform targetCamera;
+    private float dethHeight;
+
+
+    [Header("カメラが横にしか移動しないかどうか")]
+    public bool yokodesu = true;
+
+    
+
     private bool isDead = false;
-
     private AudioSource audiosource;
-
     public AudioClip JumpSound;
 
     // 【追加】リングによるダッシュ
@@ -109,18 +89,13 @@ public class Player : MonoBehaviour
     void Start()
 
     {
-
         playerRb = GetComponent<Rigidbody2D>();
-
         sr = GetComponent<SpriteRenderer>();
-
         playerRb.gravityScale = 0f;
-
         audiosource = GetComponent<AudioSource>();
-
         ShowPauseMenu.showPauseMenu = true;
-
         LifeManager manager = LifeManager.Instance;
+        dethHeight = Camera.main.orthographicSize + 2f;
 
         if (manager != null
 && manager.hasSavePoint
@@ -137,12 +112,8 @@ public class Player : MonoBehaviour
     }
 
     void Update()
-
     {
-
-        if (Time.timeScale == 0f)
-
-            return;
+        if (Time.timeScale == 0f) return;
 
         //横移動の方向の取得、変数moveでplayerの進む向きを変えている
         move = 0;
@@ -226,32 +197,18 @@ public class Player : MonoBehaviour
         {
             jumpBufferCounter -= Time.deltaTime;
         }
-
         jumpPressed = Keyboard.current.spaceKey.isPressed && CanJump;
 
+
+        if(!yokodesu)
+        return;
+
         // 画面外で死亡
+        if(Mathf.Abs(transform.position.y) < dethHeight )
+        return;
 
-        if (gravityDirection.y == -1
-&& transform.position.y < -8)
-
-        {
-
-            Deth();
-
-        }
-
-        if (gravityDirection.y == 1
-&& transform.position.y > 8)
-
-        {
-
-            Deth();
-
-        }
-
+        Deth();
     }
-
-    // 【追加】DashRingから呼ばれる
 
     void FixedUpdate()
 
