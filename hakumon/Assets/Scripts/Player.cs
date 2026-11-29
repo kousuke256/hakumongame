@@ -35,10 +35,12 @@ public class Player : MonoBehaviour
     public bool isGrounded;
     public Transform groundCheck;
     public LayerMask groundLayer;
+    private Vector2 isGroundBox = new Vector2(0.575f, 0.1f);
 
     [Header("重力")]
     public float gravityPower = 9.8f;
     public Vector2 gravityDirection = Vector2.down;
+    public Vector2 firstGdirction = Vector2.down;
 
     [Header("空中重力変換アイテム")]
     public bool AirGravityChange = false;
@@ -86,12 +88,19 @@ public class Player : MonoBehaviour
 
     }
 
-    void Start()
-
+    void Awake()
     {
         playerRb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        sr.flipX = true;
         playerRb.gravityScale = 0f;
+        gravitychange(firstGdirction);
+    }
+
+    void Start()
+
+    {
+        
         audiosource = GetComponent<AudioSource>();
         ShowPauseMenu.showPauseMenu = true;
         LifeManager manager = LifeManager.Instance;
@@ -153,7 +162,7 @@ public class Player : MonoBehaviour
             if (Keyboard.current.wKey.isPressed)
             {
                 move++;
-                if(gravityDirection.y == -1)
+                if(gravityDirection.x == 1)
                 {
                     sr.flipX = false;
                 }
@@ -166,7 +175,7 @@ public class Player : MonoBehaviour
             if (Keyboard.current.sKey.isPressed)
             {
                 move--;
-                if(gravityDirection.y == -1)
+                if(gravityDirection.x == 1)
                 {
                     sr.flipX = true;
                 }
@@ -237,7 +246,7 @@ public class Player : MonoBehaviour
 
         // 足元にある床を取得
 
-        Collider2D ground = Physics2D.OverlapBox(groundCheck.position, new Vector2(0.575f, 0.1f), 0f, groundLayer);
+        Collider2D ground = Physics2D.OverlapBox(groundCheck.position, isGroundBox, 0f, groundLayer);
 
         isGrounded = ground != null;
 
@@ -578,13 +587,22 @@ public class Player : MonoBehaviour
 
     public void gravitychange(Vector2 nextGravityDirection)
     {
+        if(gravityDirection == nextGravityDirection)
+        return;
+        
         // 前のジャンプの処理をリセット
         canCutJump = false;
         jumpCountUp = 0f;
         jumpHoldTime = 0f;
         jumpCutTime = 100f;
 
-        Vector2 before = gravityDirection;
+        // gravityDirectionとnextGravityDirectionの内積が0だったら
+        if(Vector2.Dot(gravityDirection, nextGravityDirection) == 0)
+        {
+            // 接地判定の箱の大きさを変える
+            isGroundBox = new Vector2(isGroundBox.y, isGroundBox.x);
+        }
+        //Vector2 before = gravityDirection;
         gravityDirection = nextGravityDirection;
         transform.up = -gravityDirection;
 
@@ -593,10 +611,10 @@ public class Player : MonoBehaviour
         isGrounded = false;
 
         playerRb.AddForce(gravityDirection * 2f * playerRb.mass, ForceMode2D.Impulse);
-        if (before != gravityDirection)
-        {
+        //if (before != gravityDirection)
+        //{
             OnGravityFlipped?.Invoke();
-        }
+        //}
     }
 
     void OnTriggerEnter2D(Collider2D collider)
