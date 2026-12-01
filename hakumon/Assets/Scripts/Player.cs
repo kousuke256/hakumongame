@@ -58,8 +58,6 @@ public class Player : MonoBehaviour
     [Header("カメラが横にしか移動しないかどうか")]
     public bool yokodesu = true;
 
-    
-
     private bool isDead = false;
     private AudioSource audiosource;
     public AudioClip JumpSound;
@@ -133,28 +131,11 @@ public class Player : MonoBehaviour
             if (Keyboard.current.dKey.isPressed)
             {
                 move++;
-                if(gravityDirection.y == -1)
-                {
-                    sr.flipX = false;
-                }
-                else
-                {
-                    sr.flipX = true;
-                }
-                
             }
 
             if (Keyboard.current.aKey.isPressed)
             {
                 move--;
-                if(gravityDirection.y == -1)
-                {
-                    sr.flipX = true;
-                }
-                else
-                {
-                    sr.flipX = false;
-                }
             }
 
         }
@@ -163,28 +144,22 @@ public class Player : MonoBehaviour
             if (Keyboard.current.wKey.isPressed)
             {
                 move++;
-                if(gravityDirection.x == 1)
-                {
-                    sr.flipX = false;
-                }
-                else
-                {
-                    sr.flipX = true;
-                }
             }
 
             if (Keyboard.current.sKey.isPressed)
             {
                 move--;
-                if(gravityDirection.x == 1)
-                {
-                    sr.flipX = true;
-                }
-                else
-                {
-                    sr.flipX = false;
-                }
             }
+        }
+
+        float hirameki3 = Vector2.Dot(transform.right, new Vector2(move, move));
+        if(hirameki3 > 0)
+        {
+            sr.flipX = false;
+        }
+        else if(hirameki3 < 0)
+        {
+            sr.flipX = true;
         }
 
         // shift入力を短時間記憶
