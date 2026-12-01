@@ -24,8 +24,6 @@ public class MovePoint : MonoBehaviour
         if(index == point.Length)
         return;
 
-        Debug.Log(index +""+ transform.position);
-
         // 目標地点に向かって移動
         transform.position = Vector3.MoveTowards(transform.position, targetPoint, moveSpeed[index] * Time.deltaTime);
 
