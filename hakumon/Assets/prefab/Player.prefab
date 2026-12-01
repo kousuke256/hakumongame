@@ -246,10 +246,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 4
-  airMoveSpeed: 4
-  groundAcceleration: 20
-  airAcceleration: 10
-  canmove: 1
+  groundAcceleration: 15
+  airAcceleration: 8
   jumpPower: 8.02
   jumpCutMultiplier: 0.5
   smallJumpTime: 0.13
@@ -257,13 +255,16 @@ MonoBehaviour:
   jumpPressed: 0
   isGrounded: 0
   groundCheck: {fileID: 4416539200891091974}
-  groundCheckRadius: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 8
   gravityPower: 9.8
   gravityDirection: {x: 0, y: -1}
-  groundCheckDistance: 0.45
+  firstGdirction: {x: 0, y: -1}
+  AirGravityChange: 0
+  slipperyAcceleration: 3
+  slipperyDeceleration: 0.5
+  yokodesu: 1
   JumpSound: {fileID: 8300000, guid: 23639e4c264a5914080cf649db65b149, type: 3}
 --- !u!82 &5608618309056530020
 AudioSource:

@@ -10685,8 +10685,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 4
-  groundAcceleration: 20
-  airAcceleration: 10
+  groundAcceleration: 15
+  airAcceleration: 8
   jumpPower: 7
   jumpCutMultiplier: 0.5
   smallJumpTime: 0.13
