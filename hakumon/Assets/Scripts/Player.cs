@@ -52,8 +52,6 @@ public class Player : MonoBehaviour
 
     [Header("カメラ関連")]
     [SerializeField] private Transform targetCamera;
-    private float dethHeight;
-
 
     [Header("カメラが横にしか移動しないかどうか")]
     public bool yokodesu = true;
@@ -104,7 +102,6 @@ public class Player : MonoBehaviour
         audiosource = GetComponent<AudioSource>();
         ShowPauseMenu.showPauseMenu = true;
         LifeManager manager = LifeManager.Instance;
-        dethHeight = Camera.main.orthographicSize + 2f;
 
         if (manager != null
 && manager.hasSavePoint
@@ -213,7 +210,7 @@ public class Player : MonoBehaviour
         return;
 
         // 画面外で死亡
-        if(Mathf.Abs(transform.position.y) < dethHeight )
+        if(Mathf.Abs(transform.position.y) < Camera.main.orthographicSize + 1.5f)
         return;
 
         Deth();
