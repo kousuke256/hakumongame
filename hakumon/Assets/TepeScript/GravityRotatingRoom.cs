@@ -26,6 +26,7 @@ public class GravityRotatingRoom : MonoBehaviour
 
     private float targetAngle;
 
+
     void Awake()
 
     {
