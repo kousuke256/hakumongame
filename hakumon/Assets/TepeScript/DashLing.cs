@@ -134,7 +134,7 @@ public class DashRing : MonoBehaviour
         }
         else
         {
-            if (Keyboard.current.shiftKey.isPressed)
+            if (Keyboard.current.shiftKey.wasPressedThisFrame)
             {
                 player.gravitychange(-player.gravityDirection);
 
