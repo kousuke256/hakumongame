@@ -16,6 +16,10 @@ public class GravityRotatingRoom : MonoBehaviour
 
     [Min(0.05f)] public float turnTime = 0.5f;
 
+    [Header("右回転true,左回転false")]
+
+    public bool RorL = true;
+
     private Rigidbody2D rb;
 
     private float currentAngle;
@@ -56,6 +60,8 @@ public class GravityRotatingRoom : MonoBehaviour
 
     {
 
+
+
         if (player != null)
 
             player.OnGravityFlipped -= OnFlip;
@@ -65,8 +71,14 @@ public class GravityRotatingRoom : MonoBehaviour
     void OnFlip()
 
     {
-
-        targetAngle -= 90f;
+        if (RorL)
+        {
+            targetAngle -= 90f;
+        }
+        else
+        {
+            targetAngle += 90f;
+        }
 
     }
 
