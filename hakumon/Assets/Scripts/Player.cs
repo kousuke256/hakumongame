@@ -1,3 +1,4 @@
+using UnityEditor.Callbacks;
 using UnityEngine;
 
 using UnityEngine.InputSystem;
@@ -268,7 +269,15 @@ public class Player : MonoBehaviour
             {
                 acceleration = airAcceleration;
             }
-        }  
+        } 
+
+        float hirameki4 = gravityDirection.x == 0 ? 
+        Vector2.Dot(Vector2.right, playerRb.linearVelocity) : Vector2.Dot(Vector2.up, playerRb.linearVelocity);
+
+        if(Mathf.Abs(hirameki4) > moveSpeed + 0.01f && !ground)
+        {
+            acceleration = 6f - (move * hirameki4) / 2.5f;
+        }
 
         /* 移動 */
 
