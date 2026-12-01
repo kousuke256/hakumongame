@@ -262,7 +262,7 @@ public class Player : MonoBehaviour
             // 空中の移動
             if (move == 0f)
             {
-                acceleration = 1f;
+                acceleration = 0.5f;
             }
             else
             {
