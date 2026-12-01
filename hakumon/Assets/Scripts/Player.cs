@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor.Callbacks;
 using UnityEngine;
 
@@ -52,12 +53,9 @@ public class Player : MonoBehaviour
     private bool onSlipperyFloor;
 
     [Header("カメラ関連")]
-    private float dethHeight;
+    private float cameraHeight;
     private float cameraWidth;
-
-
-    [Header("カメラが横にしか移動しないかどうか")]
-    public bool yokodesu = true;
+    private bool canMove = true;
 
     private bool isDead = false;
     private AudioSource audiosource;
@@ -104,7 +102,8 @@ public class Player : MonoBehaviour
         ShowPauseMenu.showPauseMenu = true;
         LifeManager manager = LifeManager.Instance;
 
-        dethHeight = Camera.main.orthographicSize + 1.5f;
+        cameraHeight = Camera.main.orthographicSize;
+        cameraWidth = cameraHeight * Camera.main.aspect;
 
         if (manager != null
 && manager.hasSavePoint
@@ -185,27 +184,27 @@ public class Player : MonoBehaviour
         }
         jumpPressed = Keyboard.current.spaceKey.isPressed && CanJump;
 
-
-        if(!yokodesu)
-        return;
-
-        // 画面外で死亡
-        if(transform.position.y > Camera.main.transform.position.y - dethHeight && transform.position.y < Camera.main.transform.position.y + dethHeight)
-        return;
-
+        if(gravityDirection.x == 0)
+        {
+            // 画面外で死亡
+            if(transform.position.y > Camera.main.transform.position.y - (cameraHeight + 2f) && transform.position.y < Camera.main.transform.position.y + (cameraHeight + 2f))
+            return;
+        }
+        else
+        {
+            // 画面外で死亡
+            if(transform.position.x > Camera.main.transform.position.x - (cameraWidth + 2f) && transform.position.x < Camera.main.transform.position.x + (cameraWidth + 2f))
+            return;
+        }
+        
         Deth();
     }
 
     void FixedUpdate()
-
     {
-
         // 【追加】ダッシュ中は通常の移動処理を休む
-
         if (ringDashTime > 0f)
-
         {
-
             ringDashTime = Mathf.Max(0f, ringDashTime - Time.fixedDeltaTime);
 
             isGrounded = false;
@@ -215,24 +214,18 @@ public class Player : MonoBehaviour
             playerRb.linearVelocity = ringDashVelocity;
 
             // この下の重力・移動・ジャンプ処理を実行しない
-
             return;
-
         }
 
 
         // 足元にある床を取得
-
         Collider2D ground = Physics2D.OverlapBox(groundCheck.position, isGroundBox, 0f, groundLayer);
-
         isGrounded = ground != null;
 
         // Iceタグの床なら滑る
-
         onSlipperyFloor = ground != null && ground.CompareTag("Ice");
 
         // 重力
-
         playerRb.AddForce(gravityDirection * gravityPower * playerRb.mass);
 
         /* 加速度を決める */
@@ -276,7 +269,7 @@ public class Player : MonoBehaviour
 
         if(Mathf.Abs(hirameki4) > moveSpeed + 0.01f && !ground)
         {
-            acceleration = 6f - (move * hirameki4) / 2.5f;
+            acceleration = 6.7f - (move * hirameki4) / 2.4f;
         }
 
         /* 移動 */
@@ -293,6 +286,17 @@ public class Player : MonoBehaviour
             float newY = Mathf.MoveTowards(playerRb.linearVelocity.y, targetSpeed, acceleration * Time.fixedDeltaTime);
             playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, newY);
         }
+
+        Vector2 pos = playerRb.position;
+        if(gravityDirection.x == 0)
+        {
+            pos.x = Mathf.Clamp(pos.x, Camera.main.transform.position.x - cameraWidth + 0.45f, Camera.main.transform.position.x + cameraWidth - 0.45f);
+        }
+        else
+        {
+            pos.y = Mathf.Clamp(pos.y, Camera.main.transform.position.y - cameraHeight + 0.45f, Camera.main.transform.position.y + cameraHeight - 0.45f);
+        }
+        playerRb.position = pos;
 
         // 重力操作
         if ((isGrounded || AirGravityChange) && gChangeBufferCounter > 0f)
