@@ -14,14 +14,14 @@ public class CloudPlatform : MonoBehaviour
 
     // Update is called once per frame
     void Update()
-    {
+    {        
+        if(oldGDirection == player.gravityDirection)
+        return;
 
-        
-
-        if(oldGDirection == -player.gravityDirection)
+        oldGDirection = player.gravityDirection;
+        if((Vector2)transform.up == oldGDirection || (Vector2)transform.up == -oldGDirection)
         {
-            oldGDirection = player.gravityDirection;
-            pe.rotationalOffset = Vector2.SignedAngle(Vector2.up, -oldGDirection);
+            pe.rotationalOffset = Vector2.SignedAngle(transform.up, -oldGDirection);
         }
     }
 }
