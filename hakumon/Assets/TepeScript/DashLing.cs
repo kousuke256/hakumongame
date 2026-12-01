@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DashRing : MonoBehaviour
 
@@ -50,6 +51,10 @@ public class DashRing : MonoBehaviour
 
     private float nextUseTime;
 
+    private float bufferTime = 0.08f;
+
+    private float gChangeBufferCounter;
+
     private void Start()
 
     {
@@ -98,9 +103,7 @@ public class DashRing : MonoBehaviour
 
         // 重力の上下が入れ替わったか
 
-        bool gravityChanged =
-
-            previousGravityY * currentGravityY < 0f;
+        
 
         // 範囲外でも履歴は更新する
 
@@ -110,9 +113,6 @@ public class DashRing : MonoBehaviour
 
             return;
 
-        if (!gravityChanged || player.isGrounded)
-
-            return;
 
         if (Time.time < nextUseTime)
 
@@ -129,24 +129,38 @@ public class DashRing : MonoBehaviour
         float radius = ringSize * 0.5f;
 
         if (difference.sqrMagnitude > radius * radius)
-
+        {
             return;
+        }
+        else
+        {
+            if (Keyboard.current.shiftKey.isPressed)
+            {
+                player.gravitychange(-player.gravityDirection);
 
-        Vector2 direction = GetLaunchDirection();
+                Vector2 direction = GetLaunchDirection();
 
-        // 指定したプレイヤーを飛ばす
+                // 指定したプレイヤーを飛ばす
 
-        player.StartRingDash(
+                player.StartRingDash(
 
-            direction,
+                    direction,
 
-            launchSpeed,
+                    launchSpeed,
 
-            dashDuration
+                    dashDuration
 
-        );
+                );
 
-        nextUseTime = Time.time + cooldown;
+                nextUseTime = Time.time + cooldown;
+            }
+            else
+            {
+                gChangeBufferCounter -= Time.deltaTime;
+            }
+        }
+
+        
 
     }
 
