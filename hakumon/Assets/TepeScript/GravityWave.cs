@@ -123,7 +123,10 @@ public class GravityWave : MonoBehaviour
 
                 hasHit = true;
 
-                player.gravitychange(-player.gravityDirection);
+                if (player.gravitychange(player.gravityDirection) > 0)
+                {
+
+                }
 
 
             }
