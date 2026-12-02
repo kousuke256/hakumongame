@@ -8,7 +8,7 @@ public class Killenemy : MonoBehaviour
     [Header("発射する波のPrefab")]
     public KillWave wavePrefab;
 
-    [Header("最初の波：ON下で死亡、OFF上で死亡")]
+    [Header("最初の波：ON＝下向き重力で死亡、OFF＝上向き重力で死亡")]
     [SerializeField, InspectorName("Kill Direction")]
     private bool firstKillsDown = false;
 
@@ -30,7 +30,7 @@ public class Killenemy : MonoBehaviour
 
     void Awake()
     {
-        // この敵のチェックを、最初の波に使う
+        // この敵のInspector設定を、最初の1発に使う
         nextKillsDown = firstKillsDown;
     }
 
@@ -39,21 +39,25 @@ public class Killenemy : MonoBehaviour
         if (player == null || wavePrefab == null) return;
 
         timer += Time.deltaTime;
+
         float waitTime = isFirstWave ? startDelay : interval;
 
         if (timer >= waitTime)
         {
             KillWave wave = Instantiate(
-                wavePrefab, transform.position, Quaternion.identity
+                wavePrefab,
+                transform.position,
+                Quaternion.identity
             );
 
             wave.speed = waveSpeed;
             wave.maxRadius = waveMaxRadius;
 
-            // 先に向きを渡してから、矢印と色を設定する
+            // 向きを決めてから、波の色と矢印を設定する
             wave.KillDirection = nextKillsDown;
             wave.SetPlayer(player);
 
+            // 次の波だけ逆にする
             nextKillsDown = !nextKillsDown;
             timer = 0f;
             isFirstWave = false;
@@ -64,6 +68,7 @@ public class Killenemy : MonoBehaviour
     {
         if (!collision.gameObject.CompareTag("Player")) return;
 
+        // 敵本体を上から踏んだときはセーフ
         foreach (ContactPoint2D contact in collision.contacts)
         {
             if (contact.normal.y < -0.5f) return;
