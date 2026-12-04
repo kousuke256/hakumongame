@@ -59,6 +59,7 @@ MonoBehaviour:
   explosionSound: {fileID: 8300000, guid: 794cb604441b1474baa565c0ee47ace5, type: 3}
   normalColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   zeroColor: {r: 1, g: 0, b: 0, a: 1}
+  CountStart: 0
 --- !u!212 &6220885865194115551
 SpriteRenderer:
   serializedVersion: 3
@@ -158,7 +159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f75bbdd4503cb74ab62f05d2cc4241e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Box
-  maxHorizontalSpeed: 1
+  maxHorizontalSpeed: 2
   horizontalAcceleration: 10
 --- !u!114 &8060929410180195773
 MonoBehaviour:
