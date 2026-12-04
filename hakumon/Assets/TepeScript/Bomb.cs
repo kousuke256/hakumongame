@@ -72,27 +72,9 @@ public class Bomb : MonoBehaviour
     void OnFlip()
 
     {
+        if (!CountStart || exploded) return;
 
-        if (exploded) return;
-
-        if (!CountStart) return;
-
-        // 追加：重力が変わった瞬間、爆弾の中心が画面内にあるか確認
-
-        Camera cam = Camera.main;
-
-        if (cam == null) return;
-
-        Vector3 pos = cam.WorldToViewportPoint(transform.position);
-
-        if (pos.z <= 0f || pos.x < 0f || pos.x > 1f ||
-
-                           pos.y < 0f || pos.y > 1f)
-
-            return;
-
-        // ここから下は今までどおり
-
+        // 反転する前から0だったら爆発
         if (count == 0)
 
         {
@@ -107,6 +89,13 @@ public class Bomb : MonoBehaviour
 
         ShowCount();
 
+    }
+
+    public void countStarting()
+    {
+        if (CountStart || exploded) return;
+        CountStart = true;
+        ShowCount();
     }
 
 

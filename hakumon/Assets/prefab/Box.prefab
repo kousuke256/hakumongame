@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f75bbdd4503cb74ab62f05d2cc4241e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Box
-  maxHorizontalSpeed: 3
+  maxHorizontalSpeed: 2
   horizontalAcceleration: 10
 --- !u!114 &-6450940103342994717
 MonoBehaviour:

@@ -139,6 +139,7 @@ public class WarpPortal : MonoBehaviour
 
         rb.linearVelocity = savedVelocity;
 
+
         // 重力の向きは変更しない
 
     }
