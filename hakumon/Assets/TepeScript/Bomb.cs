@@ -37,6 +37,8 @@ public class Bomb : MonoBehaviour
 
     private bool exploded;
 
+    public bool CountStart = false;
+
     void Awake()
 
     {
@@ -72,6 +74,8 @@ public class Bomb : MonoBehaviour
     {
 
         if (exploded) return;
+
+        if (!CountStart) return;
 
         // 追加：重力が変わった瞬間、爆弾の中心が画面内にあるか確認
 
@@ -114,7 +118,14 @@ public class Bomb : MonoBehaviour
 
         countText.text = count.ToString();
 
-        countText.color = count == 0 ? zeroColor : normalColor;
+        if (!CountStart)
+        {
+            countText.color = Color.gray;
+        }
+        else 
+        {
+            countText.color = count == 0 ? zeroColor : normalColor;
+        }
 
     }
 
