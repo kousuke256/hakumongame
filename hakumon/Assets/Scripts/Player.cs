@@ -296,7 +296,7 @@ public class Player : MonoBehaviour
         {
             pos.y = Mathf.Clamp(pos.y, Camera.main.transform.position.y - cameraHeight + 0.45f, Camera.main.transform.position.y + cameraHeight - 0.45f);
         }
-        playerRb.position = pos;
+        //playerRb.position = pos;
 
         // 重力操作
         if ((isGrounded || AirGravityChange) && gChangeBufferCounter > 0f)
