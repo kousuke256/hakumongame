@@ -7,19 +7,18 @@ public class Nyanko : MonoBehaviour
     public string[] sceneNames;
 
     private int currentStage = 0;
-    private Vector3 targetPos;
 
     void Start()
     {
-        targetPos = stagePoints[currentStage].position;
-        transform.position = targetPos;
+        transform.position = stagePoints[currentStage].position;
     }
 
     void Update()
     {
+        // 現在選択中のポイントを常に追いかける
         transform.position = Vector3.Lerp(
             transform.position,
-            targetPos,
+            stagePoints[currentStage].position,
             5f * Time.deltaTime
         );
 
@@ -30,8 +29,6 @@ public class Nyanko : MonoBehaviour
 
             if (currentStage < 0)
                 currentStage = 0;
-
-            MoveCursor();
         }
 
         // Bキーで右
@@ -41,8 +38,6 @@ public class Nyanko : MonoBehaviour
 
             if (currentStage >= stagePoints.Length)
                 currentStage = stagePoints.Length - 1;
-
-            MoveCursor();
         }
 
         // Enterで決定
@@ -50,10 +45,5 @@ public class Nyanko : MonoBehaviour
         {
             SceneManager.LoadScene(sceneNames[currentStage]);
         }
-    }
-
-    void MoveCursor()
-    {
-        targetPos = stagePoints[currentStage].position;
     }
 }
