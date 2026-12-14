@@ -4160,7 +4160,7 @@ MonoBehaviour:
   smoothTime: 0.3
   offsetX: 3.5
   FirstX: 0
-  MaxX: 135
+  MaxX: 93
 --- !u!114 &1106951087
 MonoBehaviour:
   m_ObjectHideFlags: 0
