@@ -15,7 +15,6 @@ public class GateChangeSwitch : MonoBehaviour
 
     [Header("後半のレーザーの色")]
     public Color afterColor = Color.magenta;
-
     public Color afterCoreColor = Color.white;
 
     [Header("スイッチの見た目")]
@@ -62,55 +61,49 @@ public class GateChangeSwitch : MonoBehaviour
 
         ChangePairs();
 
+        // スイッチの画像変更
         if (switchRenderer != null)
         {
             switchRenderer.sprite = onSprite;
         }
 
+        // 効果音
         if (audioSource != null && switchSound != null)
         {
             audioSource.PlayOneShot(switchSound);
         }
     }
 
-    // 後半の接続先を確認
+    // 接続設定の確認
     private bool CheckPairs()
     {
         if (afterPairs == null || afterPairs.Length == 0)
+        {
             return false;
-
-        HashSet<Gate> gates = new HashSet<Gate>();
+        }
 
         for (int i = 0; i < afterPairs.Length; i++)
         {
             GatePair pair = afterPairs[i];
 
+            // 未設定の確認
             if (pair == null ||
                 pair.gateA == null ||
                 pair.gateB == null)
             {
                 Debug.LogError(
-                    $"After PairsのElement {i}が未設定です",
+                    $"Element {i}に未設定のGateがあります",
                     this
                 );
 
                 return false;
             }
 
-            if (!gates.Add(pair.gateA))
+            // 自分自身への接続だけ禁止
+            if (pair.gateA == pair.gateB)
             {
                 Debug.LogError(
-                    $"{pair.gateA.name}が重複しています",
-                    this
-                );
-
-                return false;
-            }
-
-            if (!gates.Add(pair.gateB))
-            {
-                Debug.LogError(
-                    $"{pair.gateB.name}が重複しています",
+                    $"Element {i}で同じGate同士を接続しています",
                     this
                 );
 
@@ -121,33 +114,52 @@ public class GateChangeSwitch : MonoBehaviour
         return true;
     }
 
-    // ゲートの接続を変更
+    // 接続の切り替え
     private void ChangePairs()
     {
-        // 古い接続を解除
+        HashSet<Gate> gates = new HashSet<Gate>();
+
+        // 使用するゲートを集める
         foreach (GatePair pair in afterPairs)
         {
-            pair.gateA.DisconnectGate();
-            pair.gateB.DisconnectGate();
+            gates.Add(pair.gateA);
+            gates.Add(pair.gateB);
         }
 
-        // 新しい接続を設定
+        // 前半の接続を解除
+        foreach (Gate gate in gates)
+        {
+            gate.DisconnectGate();
+        }
+
+        // 同じペアの二重描画を防ぐ
+        HashSet<(Gate, Gate)> connected =
+            new HashSet<(Gate, Gate)>();
+
+        // 後半の接続を作成
         foreach (GatePair pair in afterPairs)
         {
-            pair.gateA.ChangeDestination(pair.gateB);
-            pair.gateB.ChangeDestination(pair.gateA);
+            Gate a = pair.gateA;
+            Gate b = pair.gateB;
 
-            // 外側の色
-            pair.gateA.lineColor = afterColor;
-            pair.gateB.lineColor = afterColor;
+            if (connected.Contains((a, b)) ||
+                connected.Contains((b, a)))
+            {
+                continue;
+            }
 
-            // 中心の色
-            pair.gateA.coreColor = afterCoreColor;
-            pair.gateB.coreColor = afterCoreColor;
+            connected.Add((a, b));
+
+            // 1本のレーザーにつき片側から描画・判定
+            a.AddConnection(
+                b,
+                afterColor,
+                afterCoreColor
+            );
         }
     }
 
-    // 後半の接続をSceneビューに表示
+    // Sceneビューで後半の接続を確認
     private void OnDrawGizmosSelected()
     {
         if (!showAfter || afterPairs == null) return;
@@ -172,13 +184,17 @@ public class GateChangeSwitch : MonoBehaviour
             UnityEditor.Handles.color = afterColor;
 
             UnityEditor.Handles.DrawAAPolyLine(
-                6f, start, end
+                6f,
+                start,
+                end
             );
 
             UnityEditor.Handles.color = afterCoreColor;
 
             UnityEditor.Handles.DrawAAPolyLine(
-                2f, start, end
+                2f,
+                start,
+                end
             );
 
 #endif

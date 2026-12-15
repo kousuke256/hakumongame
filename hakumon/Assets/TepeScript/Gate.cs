@@ -270,6 +270,85 @@ public class Gate : MonoBehaviour
         wasTouching = false;
     }
 
+    // 複数の接続先に対応する
+    public void AddConnection(
+        Gate target,
+        Color newLineColor,
+        Color newCoreColor)
+    {
+        // まだ接続先がない場合
+        if (destination == null)
+        {
+            ChangeDestination(target);
+
+            lineColor = newLineColor;
+            coreColor = newCoreColor;
+
+            return;
+        }
+
+        // すでに接続先がある場合はレーザーを追加
+        GameObject obj = new GameObject("ExtraLaser");
+
+        obj.transform.SetParent(transform, false);
+
+        obj.transform.localPosition = Vector3.zero;
+
+        // 外側のレーザー
+        LineRenderer extraLine =
+            obj.AddComponent<LineRenderer>();
+
+        CopyLineSettings(line, extraLine);
+
+        // 中心のレーザー
+        GameObject coreObj = new GameObject("CoreLine");
+
+        coreObj.transform.SetParent(obj.transform, false);
+
+        LineRenderer extraCore =
+            coreObj.AddComponent<LineRenderer>();
+
+        CopyLineSettings(coreLine, extraCore);
+
+        // Gateの機能を追加
+        Gate extraGate = obj.AddComponent<Gate>();
+
+        extraGate.player = player;
+        extraGate.coreLine = extraCore;
+
+        extraGate.width = width;
+        extraGate.pointCount = pointCount;
+        extraGate.shakeWidth = shakeWidth;
+        extraGate.changeInterval = changeInterval;
+
+        extraGate.lineColor = newLineColor;
+        extraGate.coreColor = newCoreColor;
+
+        extraGate.ChangeDestination(target);
+    }
+
+
+    // レーザーの描画設定をコピー
+    private void CopyLineSettings(
+        LineRenderer original,
+        LineRenderer copy)
+    {
+        copy.sharedMaterial = original.sharedMaterial;
+
+        copy.sortingLayerID = original.sortingLayerID;
+        copy.sortingOrder = original.sortingOrder;
+
+        copy.useWorldSpace = true;
+
+        copy.numCapVertices = original.numCapVertices;
+        copy.numCornerVertices = original.numCornerVertices;
+
+        copy.textureMode = original.textureMode;
+        copy.alignment = original.alignment;
+        copy.widthCurve = original.widthCurve;
+        copy.colorGradient = original.colorGradient;
+    }
+
     private void OnDrawGizmos()
     {
         // 相方が設定されていない場合
