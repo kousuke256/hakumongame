@@ -427,6 +427,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -6405376002206693612, guid: 3b140e4587892154daf29229c3d1c569, type: 3}
+      propertyPath: beltSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3085979225139477987, guid: 3b140e4587892154daf29229c3d1c569, type: 3}
       propertyPath: m_LocalPosition.x
       value: 50.1237
@@ -804,7 +808,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3894616423855169647, guid: 90b9c2dfba755f745982bac307466ea1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 94
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 3894616423855169647, guid: 90b9c2dfba755f745982bac307466ea1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -985,6 +989,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -6405376002206693612, guid: 3b140e4587892154daf29229c3d1c569, type: 3}
+      propertyPath: beltSpeed
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: -6405376002206693612, guid: 3b140e4587892154daf29229c3d1c569, type: 3}
       propertyPath: clockwise
       value: 1
