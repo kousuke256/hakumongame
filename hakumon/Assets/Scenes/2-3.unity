@@ -316,6 +316,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1906785784830166610, guid: ce61735803ade9742b01ecb20d5cb497, type: 3}
+      propertyPath: lineColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1906785784830166610, guid: ce61735803ade9742b01ecb20d5cb497, type: 3}
       propertyPath: lineColor.r
       value: 1
       objectReference: {fileID: 0}
@@ -2051,11 +2055,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2463929221636607300, guid: 20ec42891482d5143b7318edb96a853c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.249817
+      value: -14.9
       objectReference: {fileID: 0}
     - target: {fileID: 2463929221636607300, guid: 20ec42891482d5143b7318edb96a853c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.6271598
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 2463929221636607300, guid: 20ec42891482d5143b7318edb96a853c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4160,7 +4164,7 @@ MonoBehaviour:
   smoothTime: 0.3
   offsetX: 3.5
   FirstX: 0
-  MaxX: 135
+  MaxX: 93
 --- !u!114 &1106951087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13901,6 +13905,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3306558075899000883, guid: 81544aadcd6f9134e83e243e755e2557, type: 3}
+      propertyPath: lineColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3306558075899000883, guid: 81544aadcd6f9134e83e243e755e2557, type: 3}
       propertyPath: lineColor.r
       value: 1
       objectReference: {fileID: 0}
@@ -16014,11 +16022,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3894616423855169647, guid: 90b9c2dfba755f745982bac307466ea1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 76.17
+      value: -9.06
       objectReference: {fileID: 0}
     - target: {fileID: 3894616423855169647, guid: 90b9c2dfba755f745982bac307466ea1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.64
+      value: -4.49
       objectReference: {fileID: 0}
     - target: {fileID: 3894616423855169647, guid: 90b9c2dfba755f745982bac307466ea1, type: 3}
       propertyPath: m_LocalPosition.z

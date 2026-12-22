@@ -9,8 +9,11 @@ public class GateSwitch : MonoBehaviour
         一度押したら開いたまま
     }
 
-    [Header("開けたいゲート（AかBの片方だけ入れる）")]
+    [Header("操作するゲート")]
     public Gate targetGate;
+
+    [Header("追加で操作するゲート")]
+    public Gate[] additionalGates = new Gate[0];
 
     [Header("スイッチの動作")]
     public SwitchMode mode = SwitchMode.押している間だけ;
@@ -20,11 +23,13 @@ public class GateSwitch : MonoBehaviour
     public Sprite offSprite;
     public Sprite onSprite;
 
+    [Header("スイッチの効果音")]
     public AudioClip gateOff;
+
     private AudioSource audioSource;
 
-    // このスイッチに乗っているプレイヤーや箱のCollider
-    private readonly HashSet<Collider2D> contacts = new HashSet<Collider2D>();
+    private readonly HashSet<Collider2D> contacts =
+        new HashSet<Collider2D>();
 
     private bool latched = false;
 
@@ -34,65 +39,110 @@ public class GateSwitch : MonoBehaviour
 
         SetSprite(false);
 
-        // 「自分はまだ押されていない」とゲートに伝える
-        if (targetGate != null)
-            targetGate.SetSwitchOpen(this, false);
+        // 全ゲートを初期状態にする
+        SetAllGates(false);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!isActiveAndEnabled || targetGate == null || latched) return;
+        if (!isActiveAndEnabled || latched) return;
 
-        bool isPlayer = other.GetComponentInParent<Player>() != null;
-        bool isBox = other.GetComponentInParent<PushBox>() != null;
+        bool isPlayer =
+            other.GetComponentInParent<Player>() != null;
+
+        bool isBox =
+            other.GetComponentInParent<PushBox>() != null;
 
         if (!isPlayer && !isBox) return;
 
-        // このスイッチに最初の1個が乗った瞬間だけ処理する
-        if (!contacts.Add(other) || contacts.Count != 1) return;
+        // 最初の1個が乗った瞬間だけ処理
+        if (!contacts.Add(other)) return;
 
-        bool wasPowered = targetGate.GateOnOff;
+        if (contacts.Count != 1) return;
 
         if (mode == SwitchMode.一度押したら開いたまま)
+        {
             latched = true;
+        }
 
-        // 別のスイッチがすでに開けていても、自分が押されたことは伝える
-        targetGate.SetSwitchOpen(this, true);
+        // 全ゲートを操作する
+        bool changed = SetAllGates(true);
+
         SetSprite(true);
 
-        // 電気線が実際に消えたときだけ音を鳴らす
-        if (wasPowered && audioSource != null && gateOff != null)
+        // ゲートの状態が変わった場合だけ音を鳴らす
+        if (changed && audioSource != null && gateOff != null)
+        {
             audioSource.PlayOneShot(gateOff);
+        }
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
         if (!contacts.Remove(other)) return;
-        if (latched || contacts.Count > 0) return;
 
-        ReleaseSwitch();
+        if (latched) return;
+
+        if (contacts.Count > 0) return;
+
+        SetAllGates(false);
+
+        SetSprite(false);
     }
 
     void OnDisable()
     {
         contacts.Clear();
 
-        // 押している間だけのスイッチが無効化されたら、押下を解除
         if (!latched)
-            ReleaseSwitch();
+        {
+            SetAllGates(false);
+            SetSprite(false);
+        }
     }
 
-    private void ReleaseSwitch()
+    // 登録されているゲートをすべて操作する
+    private bool SetAllGates(bool pressed)
     {
-        if (targetGate != null)
-            targetGate.SetSwitchOpen(this, false);
+        bool changed = false;
 
-        SetSprite(false);
+        // 元からあるゲート
+        if (targetGate != null)
+        {
+            bool before = targetGate.GateOnOff;
+
+            targetGate.SetSwitchOpen(this, pressed);
+
+            if (before != targetGate.GateOnOff)
+            {
+                changed = true;
+            }
+        }
+
+        // 追加のゲート
+        foreach (Gate gate in additionalGates)
+        {
+            if (gate == null) continue;
+
+            bool before = gate.GateOnOff;
+
+            gate.SetSwitchOpen(this, pressed);
+
+            if (before != gate.GateOnOff)
+            {
+                changed = true;
+            }
+        }
+
+        return changed;
     }
 
+    // スイッチの画像を変更
     private void SetSprite(bool pressed)
     {
-        if (switchRenderer != null)
-            switchRenderer.sprite = pressed ? onSprite : offSprite;
+        if (switchRenderer == null) return;
+
+        switchRenderer.sprite =
+            pressed ? onSprite : offSprite;
     }
 }
